@@ -1,0 +1,268 @@
+import time
+
+class tei_header:
+    """
+    Data for TEI header
+    Attributes:
+        fileDesc_title (string)
+        fileDesc_extent (string)
+        fileDesc_publisher (string)
+        fileDesc_pubplace (string)
+        fileDesc_date (string)
+        fileDesc_availability (string)
+        sourceDesc_title (string)
+        sourceDesc_author (string)
+        sourceDesc_extent (string)
+        sourceDesc_publisher (string)
+        sourceDesc_pubplace (string)
+        sourceDesc_date (string)
+        encodingDesc_projectdesc (string)
+        encodingDesc_editorialdecl (string)
+    """
+
+    def __init__(self, fileDesc_title="None provided", fileDesc_extent="None provided",
+                 fileDesc_publisher="None Provided", fileDesc_pubplace="None Provided",
+                 fileDesc_date="None provided", fileDesc_availability="None provided", sourceDesc_title="None provided",
+                 sourceDesc_author = "None Provided", sourceDesc_extent="None provided",
+                 sourceDesc_publisher="None provided", sourceDesc_pubplace="None provided",
+                 sourceDesc_date="None provided", encodingDesc_projectdesc="None provided",
+                 encodingDesc_editorialdecl="None provided"):
+        self.fileDesc_title = fileDesc_title
+        self.fileDesc_extent = fileDesc_extent
+        self.fileDesc_publisher = fileDesc_publisher
+        self.fileDesc_pubplace = fileDesc_pubplace
+        self.fileDesc_date = fileDesc_date
+        self.fileDesc_availability = fileDesc_availability
+        self.sourceDesc_title = fileDesc_title
+        self.sourceDesc_author = sourceDesc_author
+        self.sourceDesc_extent = fileDesc_extent
+        self.sourceDesc_publisher = sourceDesc_publisher
+        self.sourceDesc_pubplace = sourceDesc_pubplace
+        self.sourceDesc_date = sourceDesc_date
+        self.encodingDesc_projectdesc = encodingDesc_projectdesc
+        self.encodingDesc_editorialdecl = encodingDesc_editorialdecl
+
+
+    @classmethod
+    # This decorator declares that this method is a class method that can be called
+    # outside the class using ClassName.MethodName(). In this case, Character.get_user_input()
+    def get_user_input(self):
+        fileDesc_section_message = """
+        The first part of the TEI header is your File Description Information. The first questions you will be asked are
+        largely about your source document’s basic information and about your role in encoding it.
+        """
+        fileDesc_title_message = """
+        \n<title>\n
+        Enter the title of the work you are marking up here. If you were provided an XML file from 18thConnect.org,
+        this information will already be provided to you. Cut and paste the information here to avoid data-entry errors:
+        """
+        fileDesc_extent_message = """
+        \n<extent>\n
+        Next, you will include the "extent" information. According to the TEI P5 standards, the extent tag in the file
+        description should "describes the approximate size of a text stored on some carrier medium or of some other
+        object, digital or non-digital, specified in any convenient units." For example, you might say "29 300dpi TIFF
+        page images," or, more simply "29 pages.":
+        """
+        fileDesc_publisher_message = """
+        \n<publicationStmt>\n
+        This field is where you include information about you, the editor and publisher of your
+        edition. For example, you might include the name of your digital edition project and name yourself as editor:
+        """
+        fileDesc_pubplace_message = """
+        \n<pubPlace>\n
+        Include publication information about your edition here, not the individual work you are marking up.
+        For example, if you are affiliated with a college or university, you might include the physical address of your
+        institution:
+        """
+        fileDesc_date_message = """
+        \n<date>\n
+        Include the date you are conducting the tagging, not the publication date of the source text. Any date
+        format is acceptable:
+        """
+        fileDesc_availability_message = """
+        \n<availability>\n
+        The TEI P5 standards specify that you include information here about the “availability of a text, for example
+        any restrictions on its use or distribution, its copyright status, any licence applying to it.” For example,
+        works from Typewright may include the following language: \n
+            The original source content of this XML file was first made available to 18thConnect under the terms and
+            conditions specified in the contract with Gale Cengage Learning dated June 22-23, 2010.\n
+        Enter your availability information here:
+        """
+        fileDesc_publicationStmt_message = """
+        \n<publicationStmt>\n
+        The second section of the TEI header is about the publication information of your source document. Later, when
+        your XML is used to create other documents like HTML pages or PDFs, this is where the publication information
+        will be drawn from.\n
+        In this tool, the title information and extent information for this work will be automatically copied from the
+        earlier file description section.
+        """
+        sourceDesc_author_message = """
+        \n<author>\n
+        Enter the name of the author or authors of your document. There is no standard format:
+        """
+        sourceDesc_publisher_message = """
+        \n<publisher>\n
+        Enter the name of the publisher of your document here. For example, 'Printed for John Sturton':
+        """
+        sourceDesc_pubplace_message = """
+        \n<pubPlace>\n
+        Enter the place of publication of the work you are encoding:
+        """
+        sourceDesc_date_message = """
+        \n<sourceDesc>\n
+        Enter the publication year of the work you are tagging:
+        """
+        encodingDesc_message = """
+        \n<sourceDesc>\n
+        The final section in the TEI header is the encoding description. This portion of your header contains
+        information about your overall project and your editorial and coding practices:
+        """
+        encodingDesc_projectdesc_message = """
+        \n<projectDesc>\n
+        Enter a description of your larger digital edition project. Create a brief, placeholder statement for now and
+        expand this later:
+        """
+        encodingDesc_editorialdecl_message = """
+        \n<editorialDecl>\n
+        Provide a brief description of your editorial principles and practices. You can add to this later. For example,
+        you might say, "Text correction and tagging follows the recommendations of 18thconnect.org." Or you might note a
+        general rule, such as "The ‘long S’ of eighteenth-century typography has been silently emended.":
+        """
+
+        while 1:
+            try:
+                print(fileDesc_section_message)
+                fileDesc_title = input(fileDesc_title_message)
+                fileDesc_extent = input(fileDesc_extent_message)
+                fileDesc_publisher = input(fileDesc_publisher_message)
+                fileDesc_pubplace = input(fileDesc_pubplace_message)
+                fileDesc_date = input(fileDesc_date_message)
+                fileDesc_availability = input(fileDesc_availability_message)
+                print(fileDesc_publicationStmt_message)
+                sourceDesc_title = fileDesc_title
+                sourceDesc_author = input(sourceDesc_author_message)
+                sourceDesc_extent = fileDesc_extent
+                sourceDesc_publisher = input(sourceDesc_publisher_message)
+                sourceDesc_pubplace = input(sourceDesc_pubplace_message)
+                sourceDesc_date =  input(sourceDesc_date_message)
+                print(encodingDesc_message)
+                encodingDesc_projectdesc = input(encodingDesc_projectdesc_message)
+                encodingDesc_editorialdecl = input(encodingDesc_editorialdecl_message)
+                print("""
+                *******************************************************************************************************
+                That's it! You have entered the basic information to create the TEI header for your document\n
+                In a few seconds, the program will now insert the appropriate XML tags to format it correctly. You may
+                then cut-and-paste this from the screen and insert it into your XML file using an XML editor like
+                oXygen. (Copy from <teiHeader> to </teiHeader>.) You may need to scroll up to see it all. It will
+                "pretty print," with appropriate indentation, once inserted into oXygen.
+                """)
+                time.sleep(18)
+                return self(fileDesc_title, fileDesc_extent, fileDesc_publisher, fileDesc_pubplace, fileDesc_date,
+                            fileDesc_availability, sourceDesc_title, sourceDesc_author, sourceDesc_extent, sourceDesc_publisher,
+                            sourceDesc_pubplace, sourceDesc_date, encodingDesc_projectdesc, encodingDesc_editorialdecl)
+            except:
+                print("Invalid input!")
+                continue
+
+
+def input_sequence():
+    header_info.append(tei_header.get_user_input())
+    #print(header_info)
+
+
+def user_query():
+    proceed = input("Create TEI header? Y/N: ")
+    if proceed == "Y":
+        input_sequence()
+    elif proceed == "y":
+        input_sequence()
+    else:
+        print("Done.")
+
+
+
+def print_xml(list):
+    for i in list:
+        print(f"""
+        <teiHeader>\n
+        <fileDesc>\n
+        <titleStmt>\n
+        <title>\n
+        {i.fileDesc_title}\n
+        </title>\n
+        </titleStmt>\n
+        <extent>{i.fileDesc_extent}</extent>\n
+        <publicationStmt>\n
+        <publisher>\n
+        {i.fileDesc_publisher}\n
+        </publisher>\n
+        <pubPlace>\n
+        {i.fileDesc_pubplace}\n
+        </pubPlace>\n
+        <date>\n
+        {i.fileDesc_date}</date>\n
+        <availability>\n
+        <p>{i.fileDesc_availability}</p>\n
+        </availability>\n
+        </publicationStmt>\n
+        <sourceDesc>\n
+        <biblFull>\n
+        <titleStmt>\n
+        <title>\n
+        {i.sourceDesc_title}\n
+        </title>\n
+        <author>{i.sourceDesc_author}</author>\n
+        </titleStmt>\n
+        <extent>{i.sourceDesc_extent}</extent>\n
+        <publicationStmt>\n
+        <publisher>{i.sourceDesc_publisher}</publisher>\n
+        <pubPlace>{i.sourceDesc_pubplace}</pubPlace>\n
+        <date>{i.sourceDesc_date}</date>\n
+        </publicationStmt>\n
+        </biblFull>\n
+        </sourceDesc>\n
+        </fileDesc>\n
+        <encodingDesc>\n
+        <projectDesc>\n
+        <p>
+        {i.encodingDesc_projectdesc}</p>\n
+        </projectDesc>\n
+        <editorialDecl><p>{i.encodingDesc_editorialdecl}</p>\n
+        </editorialDecl>\n
+        </encodingDesc>\n
+        <!-- <revisionDesc>
+        <change when="date" who="#name">The final section of the Encoding Description is the Revision Description,an optional record of changes
+        made to your text. You do not need to add anything now. If you are using an XML file provided by 18thConnect.org, these
+        will be a list of changes already made that you should include. Otherwise, you should consider recording both the
+        changes and the individuals who performed the work to make them to prevent their labor from becoming invisible.</change>
+        </revisionDesc> -->
+        </teiHeader>
+            """)
+
+
+
+header_info = []
+print("""\nThis tool will collect the information to create the TEI header for your XML document.\n
+For best results, select the "enter fullscreen" button (with arrows pointing up-right and down-left).
+This will make it easier to read the prompts and copy the final results.\n
+The header contains your metadata, the data about the document you are encoding. This may include the title, author or
+authors, length, genre, publication history, encoding history, and a litany of other facts that others might find
+useful to know about your document.\n
+In the words of Jason Scott Sadofsky (better known just as Jason Scott), metadata is "a love note to the future."\n
+You will be asked several questions about the document you are encoding and your editorial project, and this information
+will then be tagged in XML to generate your initial TEI header. Once you have entered your information, you can
+cut-and-paste the finished XML and then insert it into an XML file with an XML editor like oXygen.
+
+Finally, please note that certain characters will cause errors in your XML code if you do not "escape" them, or use the
+appropriate replacement. These may look unusual, but they will allow your code to validate.\n
+For an ampersand, use &amp;
+For a greater-than symbol, use &gt;
+For a less-than symbol, use &lt;
+For a quotation mark, use &quot;
+For an apostrophe, use &apos;
+
+""")
+user_query()
+print(header_info)
+final_xml = print_xml(header_info)
+print(final_xml)
